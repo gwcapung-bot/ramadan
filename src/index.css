@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel:wght@400;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Amiri", serif;
+  --font-display: "Cinzel", serif;
+
+  --color-gold: #D4AF37;
+  --color-emerald-800: #0F5132;
+  --color-emerald-950: #0A3622;
+  --color-cream: #FAFAFA;
+}
+
+/* Configure Class-Based Dark Mode for Tailwind v4 */
+@variant dark (&:where(.dark, .dark *));
+
+/* HIGH CONTRAST ACCESSIBILITY MODE OVERRIDES */
+.high-contrast {
+  /* LIGHT MODE - HIGH CONTRAST (slate-900 on pure white) */
+  --color-emerald-800: #044e29 !important; /* Deeper, higher contrast green */
+  --color-emerald-950: #011d0f !important; /* Deepest green-black */
+  --color-gold: #b45309 !important; /* High contrast amber-700/gold for readable text */
+  --color-cream: #ffffff !important; /* Absolute pure white */
+  
+  --color-gray-400: #334155 !important; /* slate-700 instead of light gray */
+  --color-gray-500: #1e293b !important; /* slate-800 instead of mid gray */
+  --color-gray-600: #0f172a !important; /* slate-900 */
+  --color-gray-750: #020617 !important;
+  --color-gray-900: #020617 !important;
+  --color-gray-950: #000000 !important;
+
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* DARK MODE - HIGH CONTRAST (slate-50 / emerald-200 on deep emerald-950/slate-950) */
+.high-contrast.dark {
+  --color-emerald-800: #a7f3d0 !important; /* Map green text highlights to emerald-200 */
+  --color-emerald-950: #022c15 !important; /* Deep emerald-950 background */
+  --color-gold: #fbbf24 !important; /* Highly radiant gold (amber-400) */
+  --color-cream: #020617 !important; /* Deep slate-950 background */
+
+  --color-gray-300: #cbd5e1 !important; /* slate-300 */
+  --color-gray-400: #e2e8f0 !important; /* slate-200 */
+  --color-gray-450: #f1f5f9 !important; /* slate-100 */
+  --color-gray-500: #f8fafc !important; /* slate-50 - perfect high contrast text! */
+  --color-gray-600: #cbd5e1 !important;
+  --color-gray-700: #f8fafc !important;
+  --color-gray-800: #ffffff !important;
+  --color-gray-900: #ffffff !important;
+  --color-gray-950: #ffffff !important;
+
+  background-color: #020617 !important; /* slate-950 background frame */
+  color: #f8fafc !important; /* slate-50 primary text */
+}
+
+/* Layout overrides in High Contrast Mode for absolute readability */
+.high-contrast .bg-white {
+  background-color: #ffffff !important;
+}
+
+.high-contrast.dark .bg-white,
+.high-contrast.dark .bg-gray-50,
+.high-contrast.dark .bg-emerald-950\/40,
+.high-contrast.dark .bg-emerald-900\/20,
+.high-contrast.dark .bg-emerald-900\/10,
+.high-contrast.dark .bg-emerald-950\/20,
+.high-contrast.dark .bg-emerald-950\/60,
+.high-contrast.dark .bg-emerald-950\/5 {
+  background-color: #090d16 !important; /* Slate-900 equivalent for stark card background */
+  color: #f8fafc !important;
+}
+
+/* Light mode crisp dark borders */
+.high-contrast:not(.dark) .border,
+.high-contrast:not(.dark) .border-slate-100,
+.high-contrast:not(.dark) .border-gray-100,
+.high-contrast:not(.dark) .border-emerald-900\/30,
+.high-contrast:not(.dark) .border-emerald-800\/20,
+.high-contrast:not(.dark) .border-emerald-900\/40,
+.high-contrast:not(.dark) .border-gold\/10,
+.high-contrast:not(.dark) .border-gold\/20,
+.high-contrast:not(.dark) .border-emerald-900\/15 {
+  border-color: #0f172a !important; /* Solid slate-900 borders */
+  border-width: 1px !important;
+}
+
+/* Dark mode clear borders */
+.high-contrast.dark .border,
+.high-contrast.dark .border-slate-100,
+.high-contrast.dark .border-gray-100,
+.high-contrast.dark .border-emerald-900\/30,
+.high-contrast.dark .border-emerald-800\/20,
+.high-contrast.dark .border-emerald-900\/40,
+.high-contrast.dark .border-gold\/10,
+.high-contrast.dark .border-gold\/20,
+.high-contrast.dark .border-emerald-900\/15 {
+  border-color: #475569 !important; /* Clear slate-600 borders */
+  border-width: 1.5px !important;
+}
+
+/* Ensure button contrast */
+.high-contrast button {
+  font-weight: 700 !important;
+}
+.high-contrast.dark button:not(.bg-gold):not(#high-contrast-toggle-btn) {
+  border-color: #475569 !important;
+}
+.high-contrast:not(.dark) button {
+  border-color: #0f172a !important;
+}
+
+/* Text elements custom contrast boosting rules */
+.high-contrast h1,
+.high-contrast h2,
+.high-contrast h3,
+.high-contrast h4,
+.high-contrast h5,
+.high-contrast h6 {
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+  text-shadow: none !important;
+}
+
+.high-contrast:not(.dark) h1,
+.high-contrast:not(.dark) h2,
+.high-contrast:not(.dark) h3,
+.high-contrast:not(.dark) h4,
+.high-contrast:not(.dark) h5,
+.high-contrast:not(.dark) h6,
+.high-contrast:not(.dark) p,
+.high-contrast:not(.dark) span,
+.high-contrast:not(.dark) div,
+.high-contrast:not(.dark) button,
+.high-contrast:not(.dark) input {
+  color: #0f172a !important; /* Force black text in light high contrast */
+}
+
+.high-contrast.dark h1,
+.high-contrast.dark h2,
+.high-contrast.dark h3,
+.high-contrast.dark h4,
+.high-contrast.dark h5,
+.high-contrast.dark h6 {
+  color: #ffffff !important; /* Force pure white headers */
+}
+
+/* Custom fine-grained scrollbar hides and custom wave/animation behaviors */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Wave keyframes for the interactive murottal audio visualizer */
+@keyframes wave {
+  0% {
+    height: 15%;
+  }
+  100% {
+    height: 100%;
+  }
+}
+
+/* Subtle glowing transition effects for dark mode widgets */
+.transition-all-custom {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}

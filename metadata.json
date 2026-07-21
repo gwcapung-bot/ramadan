@@ -1,0 +1,6 @@
+{
+  "name": "RAMADANA",
+  "description": "Ramadhan Digital Companion & Marketplace App. Your complete spiritual guide with prayer times, Quran, daily tracker, Zakat calculator, and curated Islamic marketplace.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
